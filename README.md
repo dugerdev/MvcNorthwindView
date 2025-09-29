@@ -1,6 +1,6 @@
 ## 🌐 Northwind MVC Web Application
 
-[![Build](https://github.com/Enesduger/MVC_Northwind_View/actions/workflows/dotnet.yml/badge.svg)](https://github.com/Enesduger/MVC_Northwind_View/actions/workflows/dotnet.yml)
+[![Build](https://github.com/dugerdev/MvcNorthwindView/actions/workflows/dotnet.yml/badge.svg)](https://github.com/dugerdev/MvcNorthwindView/actions/workflows/dotnet.yml)
 ![.NET](https://img.shields.io/badge/.NET-8.0-512BD4)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -30,8 +30,8 @@ This repository contains an ASP.NET Core MVC sample application built on the Nor
 ### Setup & Run
 1) Clone the repository:
 ```bash
-git clone https://github.com/Enesduger/MVC_Northwind_View.git
-cd MVC_Northwind_View
+git clone https://github.com/dugerdev/MvcNorthwindView.git
+cd MvcNorthwindView
 ```
 2) Configure the connection string in `appsettings.json`:
 ```json
@@ -102,4 +102,4 @@ This project is licensed under `LICENSE.txt` in the repository.
 ---
 
 ### Links
-- Repo: `https://github.com/Enesduger/MVC_Northwind_View`
+- Repo: `https://github.com/dugerdev/MvcNorthwindView`
