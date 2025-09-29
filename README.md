@@ -1,5 +1,9 @@
 ## 🌐 Northwind MVC Web Uygulaması
 
+[![Build](https://github.com/Enesduger/MVC_Northwind_View/actions/workflows/dotnet.yml/badge.svg)](https://github.com/Enesduger/MVC_Northwind_View/actions/workflows/dotnet.yml)
+![.NET](https://img.shields.io/badge/.NET-8.0-512BD4)
+![License](https://img.shields.io/badge/license-MIT-green)
+
 Bu depo, Northwind veritabanı üzerinde çalışan ASP.NET Core MVC tabanlı bir örnek uygulamadır. Kategori, Ürün, Tedarikçi, Müşteri ve Sipariş tabloları için CRUD işlemlerini, Bootstrap ile responsive arayüzü ve EF Core ile veri erişimi örneklerini içerir.
 
 ---
@@ -26,7 +30,7 @@ Bu depo, Northwind veritabanı üzerinde çalışan ASP.NET Core MVC tabanlı bi
 ### Kurulum ve Çalıştırma
 1) Depoyu klonlayın:
 ```bash
-git clone <repo-url>
+git clone https://github.com/Enesduger/MVC_Northwind_View.git
 cd MVC_Northwind_View
 ```
 2) `appsettings.json` içinde bağlantı dizesini ayarlayın:
@@ -49,6 +53,14 @@ Not: Northwind şemasını kurmak için `MVC_Northwind_View/Data/NorthwindDB.sql
 
 ---
 
+### Ekran Görüntüleri
+- `screenshots/` klasörü altına ekran görüntüleri ekleyebilirsiniz. Örnek yer tutucular:
+  - Kategoriler listesi
+  - Ürün oluşturma formu
+  - Sipariş detayları
+
+---
+
 ### Proje Yapısı (özet)
 - `Controllers/` — MVC denetleyicileri (Categories, Products, Suppliers, Customers, Orders)
 - `Models/` — EF Core varlıkları ve view modelleri
@@ -67,3 +79,8 @@ Not: Northwind şemasını kurmak için `MVC_Northwind_View/Data/NorthwindDB.sql
 
 ### Lisans
 Bu proje, depodaki `LICENSE.txt` kapsamındadır.
+
+---
+
+### Bağlantılar
+- Repo: `https://github.com/Enesduger/MVC_Northwind_View`
