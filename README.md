@@ -1,24 +1,24 @@
-## 🌐 Northwind MVC Web Uygulaması
+## 🌐 Northwind MVC Web Application
 
 [![Build](https://github.com/Enesduger/MVC_Northwind_View/actions/workflows/dotnet.yml/badge.svg)](https://github.com/Enesduger/MVC_Northwind_View/actions/workflows/dotnet.yml)
 ![.NET](https://img.shields.io/badge/.NET-8.0-512BD4)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-Bu depo, Northwind veritabanı üzerinde çalışan ASP.NET Core MVC tabanlı bir örnek uygulamadır. Kategori, Ürün, Tedarikçi, Müşteri ve Sipariş tabloları için CRUD işlemlerini, Bootstrap ile responsive arayüzü ve EF Core ile veri erişimi örneklerini içerir.
+This repository contains an ASP.NET Core MVC sample application built on the Northwind database. It demonstrates CRUD operations for Categories, Products, Suppliers, Customers, and Orders, a responsive UI with Bootstrap, and data access via EF Core.
 
 ---
 
-### Özellikler
-- **CRUD**: `Categories`, `Products`, `Suppliers`, `Customers`, `Orders`
-- **Bağımlı seçimler**: Ürün/Sipariş formlarında kategori, tedarikçi, taşıyıcı gibi ilişkili alanlar
-- **Bootstrap 5 arayüz**: Modern ve responsive tasarım
-- **Model Doğrulama**: Sunucu tarafı validasyon ve hata gösterimi
-- **Entity Framework Core**: SQL Server üzerinde veri erişimi
-- **Hata Yönetimi**: Null/referans kısıtları için kullanıcı dostu mesajlar
+### Features
+- **CRUD** for `Categories`, `Products`, `Suppliers`, `Customers`, `Orders`
+- **Dependent selections** in Product/Order forms (e.g., category, supplier, shipper)
+- **Bootstrap 5 UI** with a modern, responsive layout
+- **Model validation** with friendly error messages
+- **Entity Framework Core** data access on SQL Server
+- **Error handling** for nulls and referential integrity issues
 
 ---
 
-### Teknolojiler
+### Tech Stack
 - ASP.NET Core MVC (Target Framework: `net8.0`)
 - C#
 - Entity Framework Core (SQL Server)
@@ -27,13 +27,13 @@ Bu depo, Northwind veritabanı üzerinde çalışan ASP.NET Core MVC tabanlı bi
 
 ---
 
-### Kurulum ve Çalıştırma
-1) Depoyu klonlayın:
+### Setup & Run
+1) Clone the repository:
 ```bash
 git clone https://github.com/Enesduger/MVC_Northwind_View.git
 cd MVC_Northwind_View
 ```
-2) `appsettings.json` içinde bağlantı dizesini ayarlayın:
+2) Configure the connection string in `appsettings.json`:
 ```json
 {
   "ConnectionStrings": {
@@ -41,65 +41,65 @@ cd MVC_Northwind_View
   }
 }
 ```
-3) IDE ile çalıştırın veya komut satırından başlatın:
+3) Run via IDE or from the command line:
 ```bash
 dotnet restore
 dotnet build
 dotnet run --project MVC_Northwind_View/MVC_Northwind_View.csproj
 ```
-4) Varsayılan rota: `Categories/Index`
+4) Default route: `Categories/Index`
 
-Not: Northwind şemasını kurmak için `MVC_Northwind_View/Data/NorthwindDB.sql` dosyasını kullanabilirsiniz.
+Note: You can set up the Northwind schema using `MVC_Northwind_View/Data/NorthwindDB.sql`.
 
 ---
 
-### Ekran Görüntüleri
+### Screenshots
 
-Kategoriler
+Categories
 
 ![Categories Index](screenshots/Categories-Index.png)
 
-Müşteriler
+Customers
 
 ![Customers Index](screenshots/Customers-Index.png)
 
-Tedarikçiler
+Suppliers
 
 ![Suppliers Index](screenshots/Suppliers-Index.png)
 
-Ürünler
+Products
 
 ![Products Index](screenshots/Products-Index.png)
 
-Siparişler
+Orders
 
 ![Orders Index](screenshots/Orders-Index.png)
-![Sipariş Oluşturma](screenshots/Create-Orders.png)
-![Sipariş Güncelleme](screenshots/Update-Orders.png)
-![Sipariş Silme](screenshots/Delete-Orders.png)
+![Create Order](screenshots/Create-Orders.png)
+![Update Order](screenshots/Update-Orders.png)
+![Delete Order](screenshots/Delete-Orders.png)
 
 ---
 
-### Proje Yapısı (özet)
-- `Controllers/` — MVC denetleyicileri (Categories, Products, Suppliers, Customers, Orders)
-- `Models/` — EF Core varlıkları ve view modelleri
-- `Views/` — Razor görünümleri ve layout
-- `wwwroot/` — Statik dosyalar (css, js, lib)
-- `Data/NorthwindDB.sql` — Örnek veritabanı betiği
+### Project Structure (overview)
+- `Controllers/` — MVC controllers (Categories, Products, Suppliers, Customers, Orders)
+- `Models/` — EF Core entities and view models
+- `Views/` — Razor views and layout
+- `wwwroot/` — Static files (css, js, lib)
+- `Data/NorthwindDB.sql` — Sample database script
 
 ---
 
-### Geliştirme
-- .NET 8 SDK önerilir
-- Visual Studio 2022 veya VS Code + C# eklentisiyle geliştirilebilir
-- Kod üretimi için `Microsoft.VisualStudio.Web.CodeGeneration.Design` paketi kullanılmıştır
+### Development
+- .NET 8 SDK recommended
+- Develop with Visual Studio 2022 or VS Code + C# extension
+- Code generation uses `Microsoft.VisualStudio.Web.CodeGeneration.Design`
 
 ---
 
-### Lisans
-Bu proje, depodaki `LICENSE.txt` kapsamındadır.
+### License
+This project is licensed under `LICENSE.txt` in the repository.
 
 ---
 
-### Bağlantılar
+### Links
 - Repo: `https://github.com/Enesduger/MVC_Northwind_View`
