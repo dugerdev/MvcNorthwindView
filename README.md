@@ -54,10 +54,29 @@ Not: Northwind şemasını kurmak için `MVC_Northwind_View/Data/NorthwindDB.sql
 ---
 
 ### Ekran Görüntüleri
-- `screenshots/` klasörü altına ekran görüntüleri ekleyebilirsiniz. Örnek yer tutucular:
-  - Kategoriler listesi
-  - Ürün oluşturma formu
-  - Sipariş detayları
+
+Kategoriler
+
+![Categories Index](screenshots/Categories-Index.png)
+
+Müşteriler
+
+![Customers Index](screenshots/Customers-Index.png)
+
+Tedarikçiler
+
+![Suppliers Index](screenshots/Suppliers-Index.png)
+
+Ürünler
+
+![Products Index](screenshots/Products-Index.png)
+
+Siparişler
+
+![Orders Index](screenshots/Orders-Index.png)
+![Sipariş Oluşturma](screenshots/Create-Orders.png)
+![Sipariş Güncelleme](screenshots/Update-Orders.png)
+![Sipariş Silme](screenshots/Delete-Orders.png)
 
 ---
 
