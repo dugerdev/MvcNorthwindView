@@ -47,6 +47,7 @@ App_Data/
 *.ldf
 *.mdf
 *.ndf
+MVC_Northwind_View/wwwroot/lib/
 
 # Coverage / analysis
 coverage/
