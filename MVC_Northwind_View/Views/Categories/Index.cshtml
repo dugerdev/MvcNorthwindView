@@ -1,34 +1,49 @@
-﻿@model List<Category>
+﻿@* 
+    Categories Index View
+    Displays a list of all categories with CRUD operations
+    Model: List<Category> - Collection of category entities from the database
+*@
+@model List<Category>
 
 @{
     ViewData["Title"] = "Categories";
 }
 
+@* Page Header *@
 <h1>Categories</h1>
 <hr />
 
+@* Action Buttons Section *@
 <div class="mb-3">
+    @* Create New Category Button - Links to Create action *@
     <a asp-controller="Categories" asp-action="Create" class="btn btn-outline-success">Create</a>
 </div>
 
+@* Categories Data Table *@
 <table class="table table-striped table-hover">
     <thead>
         <tr>
             <th>#</th>
             <th>Category Name</th>
             <th>Description</th>
-            <th></th>
+            <th>Actions</th>
         </tr>
     </thead>
     <tbody>
+        @* Loop through each category in the model *@
         @foreach (var item in Model)
         {
             <tr>
+                @* Display category ID *@
                 <td>@item.CategoryId</td>
+                @* Display category name *@
                 <td>@item.CategoryName</td>
+                @* Display category description *@
                 <td>@item.Description</td>
                 <td>
+                    @* Update Button - Links to Update action with category ID *@
                     <a asp-controller="Categories" asp-action="Update" asp-route-id="@item.CategoryId" class="btn btn-outline-primary">Update</a>
+                    @* Delete Button - Links to Delete action with confirmation dialog *@
                     <a asp-controller="Categories" asp-action="Delete" asp-route-id="@item.CategoryId"
                        class="btn btn-outline-danger"
                        onclick="return confirm('Are you sure you want to delete this category?');">

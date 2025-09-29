@@ -4,78 +4,133 @@ using Microsoft.EntityFrameworkCore;
 
 namespace MVC_Northwind_View.Models;
 
+/// <summary>
+/// Entity Framework Core DbContext for the Northwind database.
+/// This class represents the database context and provides access to all database tables
+/// through DbSet properties. It handles database operations and entity relationships.
+/// </summary>
 public partial class NorthwindContext : DbContext
 {
+    /// <summary>
+    /// Initializes a new instance of the NorthwindContext class.
+    /// This constructor is used when configuring the context from a DbContextOptions.
+    /// </summary>
     public NorthwindContext()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the NorthwindContext class with the specified options.
+    /// This constructor is typically used by dependency injection frameworks.
+    /// </summary>
+    /// <param name="options">The options for this context.</param>
     public NorthwindContext(DbContextOptions<NorthwindContext> options)
         : base(options)
     {
     }
 
-    public virtual DbSet<AlphabeticalListOfProduct> AlphabeticalListOfProducts { get; set; }
-
+    #region Core Business Entities
+    /// <summary>Gets or sets the categories collection. Represents product categories in the Northwind database.</summary>
     public virtual DbSet<Category> Categories { get; set; }
 
-    public virtual DbSet<CategorySalesFor1997> CategorySalesFor1997s { get; set; }
-
-    public virtual DbSet<CurrentProductList> CurrentProductLists { get; set; }
-
-    public virtual DbSet<Customer> Customers { get; set; }
-
-    public virtual DbSet<CustomerAndSuppliersByCity> CustomerAndSuppliersByCities { get; set; }
-
-    public virtual DbSet<CustomerDemographic> CustomerDemographics { get; set; }
-
-    public virtual DbSet<Employee> Employees { get; set; }
-
-    public virtual DbSet<Invoice> Invoices { get; set; }
-
-    public virtual DbSet<Order> Orders { get; set; }
-
-    public virtual DbSet<OrderDetail> OrderDetails { get; set; }
-
-    public virtual DbSet<OrderDetailsExtended> OrderDetailsExtendeds { get; set; }
-
-    public virtual DbSet<OrderSubtotal> OrderSubtotals { get; set; }
-
-    public virtual DbSet<OrdersQry> OrdersQries { get; set; }
-
+    /// <summary>Gets or sets the products collection. Represents products available for sale.</summary>
     public virtual DbSet<Product> Products { get; set; }
 
-    public virtual DbSet<ProductSalesFor1997> ProductSalesFor1997s { get; set; }
-
-    public virtual DbSet<ProductsAboveAveragePrice> ProductsAboveAveragePrices { get; set; }
-
-    public virtual DbSet<ProductsByCategory> ProductsByCategories { get; set; }
-
-    public virtual DbSet<QuarterlyOrder> QuarterlyOrders { get; set; }
-
-    public virtual DbSet<Region> Regions { get; set; }
-
-    public virtual DbSet<SalesByCategory> SalesByCategories { get; set; }
-
-    public virtual DbSet<SalesTotalsByAmount> SalesTotalsByAmounts { get; set; }
-
-    public virtual DbSet<Shipper> Shippers { get; set; }
-
-    public virtual DbSet<SummaryOfSalesByQuarter> SummaryOfSalesByQuarters { get; set; }
-
-    public virtual DbSet<SummaryOfSalesByYear> SummaryOfSalesByYears { get; set; }
-
+    /// <summary>Gets or sets the suppliers collection. Represents companies that supply products.</summary>
     public virtual DbSet<Supplier> Suppliers { get; set; }
 
-    public virtual DbSet<Territory> Territories { get; set; }
+    /// <summary>Gets or sets the customers collection. Represents companies that purchase products.</summary>
+    public virtual DbSet<Customer> Customers { get; set; }
 
+    /// <summary>Gets or sets the orders collection. Represents customer orders.</summary>
+    public virtual DbSet<Order> Orders { get; set; }
+
+    /// <summary>Gets or sets the order details collection. Represents individual items within orders.</summary>
+    public virtual DbSet<OrderDetail> OrderDetails { get; set; }
+
+    /// <summary>Gets or sets the employees collection. Represents company employees.</summary>
+    public virtual DbSet<Employee> Employees { get; set; }
+
+    /// <summary>Gets or sets the shippers collection. Represents shipping companies.</summary>
+    public virtual DbSet<Shipper> Shippers { get; set; }
+    #endregion
+
+    #region Supporting Entities
+    /// <summary>Gets or sets the customer demographics collection. Represents customer classification data.</summary>
+    public virtual DbSet<CustomerDemographic> CustomerDemographics { get; set; }
+
+    /// <summary>Gets or sets the regions collection. Represents geographical regions.</summary>
+    public virtual DbSet<Region> Regions { get; set; }
+
+    /// <summary>Gets or sets the territories collection. Represents sales territories.</summary>
+    public virtual DbSet<Territory> Territories { get; set; }
+    #endregion
+
+    #region Database Views and Reports
+    /// <summary>Gets or sets the alphabetical list of products view. Provides a sorted list of all products.</summary>
+    public virtual DbSet<AlphabeticalListOfProduct> AlphabeticalListOfProducts { get; set; }
+
+    /// <summary>Gets or sets the category sales for 1997 view. Provides sales data by category for 1997.</summary>
+    public virtual DbSet<CategorySalesFor1997> CategorySalesFor1997s { get; set; }
+
+    /// <summary>Gets or sets the current product list view. Provides a list of currently available products.</summary>
+    public virtual DbSet<CurrentProductList> CurrentProductLists { get; set; }
+
+    /// <summary>Gets or sets the customer and suppliers by city view. Groups customers and suppliers by city.</summary>
+    public virtual DbSet<CustomerAndSuppliersByCity> CustomerAndSuppliersByCities { get; set; }
+
+    /// <summary>Gets or sets the invoices view. Provides detailed invoice information.</summary>
+    public virtual DbSet<Invoice> Invoices { get; set; }
+
+    /// <summary>Gets or sets the order details extended view. Provides extended order detail information.</summary>
+    public virtual DbSet<OrderDetailsExtended> OrderDetailsExtendeds { get; set; }
+
+    /// <summary>Gets or sets the order subtotals view. Provides order subtotal calculations.</summary>
+    public virtual DbSet<OrderSubtotal> OrderSubtotals { get; set; }
+
+    /// <summary>Gets or sets the orders query view. Provides comprehensive order information.</summary>
+    public virtual DbSet<OrdersQry> OrdersQries { get; set; }
+
+    /// <summary>Gets or sets the product sales for 1997 view. Provides product sales data for 1997.</summary>
+    public virtual DbSet<ProductSalesFor1997> ProductSalesFor1997s { get; set; }
+
+    /// <summary>Gets or sets the products above average price view. Lists products priced above average.</summary>
+    public virtual DbSet<ProductsAboveAveragePrice> ProductsAboveAveragePrices { get; set; }
+
+    /// <summary>Gets or sets the products by category view. Groups products by their categories.</summary>
+    public virtual DbSet<ProductsByCategory> ProductsByCategories { get; set; }
+
+    /// <summary>Gets or sets the quarterly orders view. Provides quarterly order summaries.</summary>
+    public virtual DbSet<QuarterlyOrder> QuarterlyOrders { get; set; }
+
+    /// <summary>Gets or sets the sales by category view. Provides sales data grouped by category.</summary>
+    public virtual DbSet<SalesByCategory> SalesByCategories { get; set; }
+
+    /// <summary>Gets or sets the sales totals by amount view. Provides sales totals ordered by amount.</summary>
+    public virtual DbSet<SalesTotalsByAmount> SalesTotalsByAmounts { get; set; }
+
+    /// <summary>Gets or sets the summary of sales by quarter view. Provides quarterly sales summaries.</summary>
+    public virtual DbSet<SummaryOfSalesByQuarter> SummaryOfSalesByQuarters { get; set; }
+
+    /// <summary>Gets or sets the summary of sales by year view. Provides yearly sales summaries.</summary>
+    public virtual DbSet<SummaryOfSalesByYear> SummaryOfSalesByYears { get; set; }
+
+    /// <summary>Gets or sets the best customer view. Identifies the top-performing customers.</summary>
     public virtual DbSet<VwTheBestCustomer> VwTheBestCustomers { get; set; }
 
+    /// <summary>Gets or sets the year quantity total view. Provides yearly quantity totals.</summary>
     public virtual DbSet<VwYearQuantityTotal> VwYearQuantityTotals { get; set; }
 
+    /// <summary>Gets or sets the year quantity total 1 view. Provides alternative yearly quantity totals.</summary>
     public virtual DbSet<VwYearQuantityTotal1> VwYearQuantityTotal1s { get; set; }
+    #endregion
 
-  
+    /// <summary>
+    /// Configures the entity models and their relationships for the Northwind database.
+    /// This method is called when the model for a derived context has been initialized,
+    /// but before the model has been locked down and used to initialize the context.
+    /// </summary>
+    /// <param name="modelBuilder">The builder being used to construct the model for this context.</param>
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<AlphabeticalListOfProduct>(entity =>
@@ -635,8 +690,16 @@ public partial class NorthwindContext : DbContext
             entity.Property(e => e.SalesYear).HasColumnType("datetime");
         });
 
+        // Call the partial method for additional model configuration
+        // This allows for extending the model configuration in separate files
         OnModelCreatingPartial(modelBuilder);
     }
 
+    /// <summary>
+    /// Partial method for additional model configuration.
+    /// This method can be implemented in a separate file to extend the model configuration
+    /// without modifying the generated code.
+    /// </summary>
+    /// <param name="modelBuilder">The builder being used to construct the model for this context.</param>
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
 }

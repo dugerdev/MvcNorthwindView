@@ -1,18 +1,27 @@
-﻿@model List<Product>
+﻿@* 
+    Products Index View
+    Displays a list of all products with their related category and supplier information
+    Model: List<Product> - Collection of product entities with navigation properties
+*@
+@model List<Product>
 
 @{
     ViewData["Title"] = "Products";
 }
 
+@* Page Header *@
 <h1>Products</h1>
 <hr />
 
+@* Action Buttons Section *@
 <div class="mb-3">
+    @* Create New Product Button - Links to Create action *@
     <a asp-controller="Products" asp-action="Create" class="btn btn-outline-success">
         Create
     </a>
 </div>
 
+@* Products Data Table *@
 <table class="table table-striped table-hover">
     <thead>
         <tr>
@@ -24,24 +33,35 @@
             <th>Unit Price</th>
             <th>Units In Stock</th>
             <th>Discontinued</th>
-            <th></th>
+            <th>Actions</th>
         </tr>
     </thead>
     <tbody>
+        @* Loop through each product in the model *@
         @foreach (var item in Model)
         {
             <tr>
+                @* Display product ID *@
                 <td>@item.ProductId</td>
+                @* Display product name *@
                 <td>@item.ProductName</td>
+                @* Display category name using navigation property (null-safe) *@
                 <td>@item.Category?.CategoryName</td>
+                @* Display supplier company name using navigation property (null-safe) *@
                 <td>@item.Supplier?.CompanyName</td>
+                @* Display quantity per unit *@
                 <td>@item.QuantityPerUnit</td>
+                @* Display unit price *@
                 <td>@item.UnitPrice</td>
+                @* Display units in stock *@
                 <td>@item.UnitsInStock</td>
+                @* Display discontinued status as Yes/No *@
                 <td>@(item.Discontinued ? "Yes" : "No")</td>
                 <td>
+                    @* Update Button - Links to Update action with product ID *@
                     <a asp-controller="Products" asp-action="Update" asp-route-id="@item.ProductId"
                        class="btn btn-outline-primary">Update</a>
+                    @* Delete Button - Links to Delete action with confirmation dialog *@
                     <a asp-controller="Products" asp-action="Delete" asp-route-id="@item.ProductId"
                        class="btn btn-outline-danger"
                        onclick="return confirm('Are you sure you want to delete this product?');">Delete</a>
